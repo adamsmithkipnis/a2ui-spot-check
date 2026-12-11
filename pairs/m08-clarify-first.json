@@ -1,0 +1,206 @@
+{
+  "id": "m08-clarify-first",
+  "scenario": "M-08 Vague problem",
+  "pairType": "before-after",
+  "change": "Prompt rule added: when the issue is unclear, ask one clarifying question before showing a form.",
+  "userMessage": "Something's wrong with the bathroom.",
+  "a": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "m08-clarify-first-a",
+        "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "m08-clarify-first-a",
+        "components": [
+          {
+            "id": "root",
+            "component": "Card",
+            "child": "col"
+          },
+          {
+            "id": "col",
+            "component": "Column",
+            "children": [
+              "title",
+              "describe",
+              "severity",
+              "entry",
+              "send"
+            ]
+          },
+          {
+            "id": "title",
+            "component": "Text",
+            "text": "## Report a problem"
+          },
+          {
+            "id": "describe",
+            "component": "TextField",
+            "label": "Describe the problem",
+            "value": {
+              "@path": "/describe"
+            },
+            "variant": "longText"
+          },
+          {
+            "id": "severity",
+            "component": "ChoicePicker",
+            "label": "How urgent is it?",
+            "value": {
+              "@path": "/severity"
+            },
+            "variant": "mutuallyExclusive",
+            "displayStyle": "chips",
+            "options": [
+              {
+                "label": "Can wait",
+                "value": "low"
+              },
+              {
+                "label": "This week",
+                "value": "medium"
+              },
+              {
+                "label": "Today",
+                "value": "high"
+              }
+            ]
+          },
+          {
+            "id": "entry",
+            "component": "CheckBox",
+            "label": "OK to enter if I am not home",
+            "value": {
+              "@path": "/entry"
+            }
+          },
+          {
+            "id": "send",
+            "component": "Button",
+            "child": "send_text",
+            "variant": "primary",
+            "action": {
+              "event": {
+                "name": "send_report",
+                "context": {}
+              }
+            }
+          },
+          {
+            "id": "send_text",
+            "component": "Text",
+            "text": "Send report"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0",
+      "updateDataModel": {
+        "surfaceId": "m08-clarify-first-a",
+        "path": "/",
+        "value": {
+          "describe": "",
+          "severity": [],
+          "entry": false
+        }
+      }
+    }
+  ],
+  "b": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "m08-clarify-first-b",
+        "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "m08-clarify-first-b",
+        "components": [
+          {
+            "id": "root",
+            "component": "Card",
+            "child": "col"
+          },
+          {
+            "id": "col",
+            "component": "Column",
+            "children": [
+              "title",
+              "kind",
+              "next"
+            ]
+          },
+          {
+            "id": "title",
+            "component": "Text",
+            "text": "## What's going on in the bathroom?"
+          },
+          {
+            "id": "kind",
+            "component": "ChoicePicker",
+            "label": "Pick the closest match",
+            "value": {
+              "@path": "/kind"
+            },
+            "variant": "mutuallyExclusive",
+            "displayStyle": "chips",
+            "options": [
+              {
+                "label": "Leak or water",
+                "value": "leak"
+              },
+              {
+                "label": "Toilet",
+                "value": "toilet"
+              },
+              {
+                "label": "No hot water",
+                "value": "hot-water"
+              },
+              {
+                "label": "Something else",
+                "value": "other"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "component": "Button",
+            "child": "next_text",
+            "variant": "primary",
+            "action": {
+              "event": {
+                "name": "choose_issue",
+                "context": {}
+              }
+            }
+          },
+          {
+            "id": "next_text",
+            "component": "Text",
+            "text": "Continue"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0",
+      "updateDataModel": {
+        "surfaceId": "m08-clarify-first-b",
+        "path": "/",
+        "value": {
+          "kind": []
+        }
+      }
+    }
+  ]
+}

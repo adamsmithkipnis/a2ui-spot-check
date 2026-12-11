@@ -1,0 +1,233 @@
+{
+  "id": "m02-slot-limit",
+  "scenario": "M-02 Schedule a repair",
+  "pairType": "before-after",
+  "change": "Prompt rule added: offer at most three time slots.",
+  "userMessage": "Can someone come fix the dishwasher this week?",
+  "a": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "m02-slot-limit-a",
+        "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "m02-slot-limit-a",
+        "components": [
+          {
+            "id": "root",
+            "component": "Card",
+            "child": "col"
+          },
+          {
+            "id": "col",
+            "component": "Column",
+            "children": [
+              "title",
+              "known",
+              "slot",
+              "entry",
+              "confirm"
+            ]
+          },
+          {
+            "id": "title",
+            "component": "Text",
+            "text": "## Dishwasher repair"
+          },
+          {
+            "id": "known",
+            "component": "Text",
+            "text": {
+              "@path": "/summary"
+            },
+            "variant": "caption"
+          },
+          {
+            "id": "slot",
+            "component": "ChoicePicker",
+            "label": "Pick a time this week",
+            "value": {
+              "@path": "/slot"
+            },
+            "variant": "mutuallyExclusive",
+            "displayStyle": "chips",
+            "options": [
+              {
+                "label": "Mon 3–5 pm",
+                "value": "mon-pm"
+              },
+              {
+                "label": "Tue 8–10 am",
+                "value": "tue-am"
+              },
+              {
+                "label": "Tue 1–3 pm",
+                "value": "tue-pm"
+              },
+              {
+                "label": "Wed 1–3 pm",
+                "value": "wed-pm"
+              },
+              {
+                "label": "Thu 10 am–12 pm",
+                "value": "thu-am"
+              },
+              {
+                "label": "Fri 9–11 am",
+                "value": "fri-am"
+              }
+            ]
+          },
+          {
+            "id": "entry",
+            "component": "CheckBox",
+            "label": "OK to enter if I am not home",
+            "value": {
+              "@path": "/entry"
+            }
+          },
+          {
+            "id": "confirm",
+            "component": "Button",
+            "child": "confirm_text",
+            "variant": "primary",
+            "action": {
+              "event": {
+                "name": "confirm_visit",
+                "context": {}
+              }
+            }
+          },
+          {
+            "id": "confirm_text",
+            "component": "Text",
+            "text": "Confirm visit"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0",
+      "updateDataModel": {
+        "surfaceId": "m02-slot-limit-a",
+        "path": "/",
+        "value": {
+          "summary": "Unit 2B · Request filed 2 days ago",
+          "slot": [],
+          "entry": false
+        }
+      }
+    }
+  ],
+  "b": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "m02-slot-limit-b",
+        "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "m02-slot-limit-b",
+        "components": [
+          {
+            "id": "root",
+            "component": "Card",
+            "child": "col"
+          },
+          {
+            "id": "col",
+            "component": "Column",
+            "children": [
+              "title",
+              "known",
+              "slot",
+              "entry",
+              "confirm"
+            ]
+          },
+          {
+            "id": "title",
+            "component": "Text",
+            "text": "## Dishwasher repair"
+          },
+          {
+            "id": "known",
+            "component": "Text",
+            "text": {
+              "@path": "/summary"
+            },
+            "variant": "caption"
+          },
+          {
+            "id": "slot",
+            "component": "ChoicePicker",
+            "label": "Pick a time this week",
+            "value": {
+              "@path": "/slot"
+            },
+            "variant": "mutuallyExclusive",
+            "displayStyle": "chips",
+            "options": [
+              {
+                "label": "Tue 8–10 am",
+                "value": "tue-am"
+              },
+              {
+                "label": "Wed 1–3 pm",
+                "value": "wed-pm"
+              },
+              {
+                "label": "Fri 9–11 am",
+                "value": "fri-am"
+              }
+            ]
+          },
+          {
+            "id": "entry",
+            "component": "CheckBox",
+            "label": "OK to enter if I am not home",
+            "value": {
+              "@path": "/entry"
+            }
+          },
+          {
+            "id": "confirm",
+            "component": "Button",
+            "child": "confirm_text",
+            "variant": "primary",
+            "action": {
+              "event": {
+                "name": "confirm_visit",
+                "context": {}
+              }
+            }
+          },
+          {
+            "id": "confirm_text",
+            "component": "Text",
+            "text": "Confirm visit"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0",
+      "updateDataModel": {
+        "surfaceId": "m02-slot-limit-b",
+        "path": "/",
+        "value": {
+          "summary": "Unit 2B · Request filed 2 days ago",
+          "slot": [],
+          "entry": false
+        }
+      }
+    }
+  ]
+}

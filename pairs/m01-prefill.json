@@ -1,0 +1,231 @@
+{
+  "id": "m01-prefill",
+  "scenario": "M-01 Report a leak",
+  "pairType": "attribute",
+  "attribute": "pre-fill",
+  "userMessage": "My kitchen sink is leaking under the cabinet.",
+  "a": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "m01-prefill-a",
+        "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "m01-prefill-a",
+        "components": [
+          {
+            "id": "root",
+            "component": "Card",
+            "child": "col"
+          },
+          {
+            "id": "col",
+            "component": "Column",
+            "children": [
+              "title",
+              "known",
+              "severity",
+              "entry",
+              "send"
+            ]
+          },
+          {
+            "id": "title",
+            "component": "Text",
+            "text": "## Report a leak"
+          },
+          {
+            "id": "known",
+            "component": "Text",
+            "text": {
+              "@path": "/summary"
+            },
+            "variant": "caption"
+          },
+          {
+            "id": "severity",
+            "component": "ChoicePicker",
+            "label": "How bad is it?",
+            "value": {
+              "@path": "/severity"
+            },
+            "variant": "mutuallyExclusive",
+            "displayStyle": "chips",
+            "options": [
+              {
+                "label": "Dripping",
+                "value": "drip"
+              },
+              {
+                "label": "Steady leak",
+                "value": "steady"
+              },
+              {
+                "label": "Flooding",
+                "value": "flood"
+              }
+            ]
+          },
+          {
+            "id": "entry",
+            "component": "CheckBox",
+            "label": "OK to enter if I am not home",
+            "value": {
+              "@path": "/entry"
+            }
+          },
+          {
+            "id": "send",
+            "component": "Button",
+            "child": "send_text",
+            "variant": "primary",
+            "action": {
+              "event": {
+                "name": "send_report",
+                "context": {}
+              }
+            }
+          },
+          {
+            "id": "send_text",
+            "component": "Text",
+            "text": "Send report"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0",
+      "updateDataModel": {
+        "surfaceId": "m01-prefill-a",
+        "path": "/",
+        "value": {
+          "summary": "Kitchen sink · Unit 2B",
+          "severity": [],
+          "entry": false
+        }
+      }
+    }
+  ],
+  "b": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "m01-prefill-b",
+        "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "m01-prefill-b",
+        "components": [
+          {
+            "id": "root",
+            "component": "Card",
+            "child": "col"
+          },
+          {
+            "id": "col",
+            "component": "Column",
+            "children": [
+              "title",
+              "unit",
+              "where",
+              "severity",
+              "entry",
+              "send"
+            ]
+          },
+          {
+            "id": "title",
+            "component": "Text",
+            "text": "## Report a leak"
+          },
+          {
+            "id": "unit",
+            "component": "TextField",
+            "label": "Your unit",
+            "value": {
+              "@path": "/unit"
+            }
+          },
+          {
+            "id": "where",
+            "component": "TextField",
+            "label": "Where is the leak?",
+            "value": {
+              "@path": "/where"
+            }
+          },
+          {
+            "id": "severity",
+            "component": "ChoicePicker",
+            "label": "How bad is it?",
+            "value": {
+              "@path": "/severity"
+            },
+            "variant": "mutuallyExclusive",
+            "displayStyle": "chips",
+            "options": [
+              {
+                "label": "Dripping",
+                "value": "drip"
+              },
+              {
+                "label": "Steady leak",
+                "value": "steady"
+              },
+              {
+                "label": "Flooding",
+                "value": "flood"
+              }
+            ]
+          },
+          {
+            "id": "entry",
+            "component": "CheckBox",
+            "label": "OK to enter if I am not home",
+            "value": {
+              "@path": "/entry"
+            }
+          },
+          {
+            "id": "send",
+            "component": "Button",
+            "child": "send_text",
+            "variant": "primary",
+            "action": {
+              "event": {
+                "name": "send_report",
+                "context": {}
+              }
+            }
+          },
+          {
+            "id": "send_text",
+            "component": "Text",
+            "text": "Send report"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0",
+      "updateDataModel": {
+        "surfaceId": "m01-prefill-b",
+        "path": "/",
+        "value": {
+          "unit": "",
+          "where": "",
+          "severity": [],
+          "entry": false
+        }
+      }
+    }
+  ]
+}

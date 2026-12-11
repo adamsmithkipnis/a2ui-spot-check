@@ -1,0 +1,25 @@
+{
+  "name": "a2ui-spot-check",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Spot check tool for A2UI screens: quick, blind comparisons of two variants of a generated UI.",
+  "scripts": {
+    "pairs": "node scripts/make-pairs.mjs",
+    "check": "node scripts/check-pairs.mjs",
+    "build": "rm -rf dist && mkdir -p dist/pairs && cp public/index.html dist/ && cp pairs/*.json dist/pairs/ && esbuild src/main.jsx --bundle --format=esm --outfile=dist/main.js --jsx=automatic --define:process.env.NODE_ENV='\"production\"'",
+    "capture": "node scripts/capture.mjs",
+    "all": "npm run pairs && npm run check && npm run build && npm run capture"
+  },
+  "dependencies": {
+    "@a2ui/markdown-it": "0.2.5",
+    "@a2ui/react": "0.17.0",
+    "@a2ui/web_core": "0.17.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright": "1.63.0"
+  }
+}
