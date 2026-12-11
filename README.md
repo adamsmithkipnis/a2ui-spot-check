@@ -5,8 +5,12 @@ quick, blind comparison of two [A2UI](https://a2ui.org/) screens for the same us
 can vary one designed attribute (pre-filled versus asked), or show the same scenario before and
 after a change to the prompt or catalog.
 
-**Status:** the review screen, tally page and database schema are built and tested locally. The
-site is not hosted yet, so there is no public review link.
+**Status:** live. The rendering pipeline, the first six pairs, the review screen and the tally are
+built and hosted.
+
+- Review links: <https://a2ui-spot-check.vercel.app/?tag=designer>,
+  <https://a2ui-spot-check.vercel.app/?tag=renter>, <https://a2ui-spot-check.vercel.app/?tag=author>
+- Tally: <https://a2ui-spot-check.vercel.app/tally.html>
 
 ## What is here
 
@@ -53,15 +57,28 @@ How the review page keeps picks comparable:
 - Reviewers can add picks and nothing else. They cannot read, change or delete rows; the tally is
   available only as counts.
 
-## Host it
+## Hosting
+
+Picks are stored in a Supabase project and the site is served by Vercel.
+
+To set it up from scratch:
 
 1. Create a Supabase project. Run `supabase/schema.sql`, then `supabase/seed.sql`, in its SQL editor.
-2. Put the project's URL and publishable key in `review/config.js`.
+2. Put the project's URL and publishable key in `review/config.js`. The key ships in the page by
+   design: it can add picks and read the tally counts, and nothing else.
 3. Deploy the repository to Vercel. `vercel.json` builds `site/` with no dependencies to install.
 4. Check the live site: `BASE_URL=https://your-site npm test` runs one session tagged `test`,
-   which the tally leaves out.
+   which the tally leaves out. Delete those rows afterwards.
+
+The current Vercel project is not linked to this repository, because the Vercel GitHub integration
+is not installed. It was deployed from a small wrapper that downloads this repository at a pinned
+commit and runs `node scripts/build-site.mjs`. Pushing here does not redeploy. Installing the
+integration and linking the repository in the Vercel project's Git settings makes every push deploy.
 
 After changing pairs, run `npm run all`, rerun `supabase/seed.sql`, and redeploy.
+
+Known limit: anyone with a review link can add picks, including junk. The database refuses
+malformed picks but cannot tell a reviewer from a script.
 
 ## The first six pairs
 
