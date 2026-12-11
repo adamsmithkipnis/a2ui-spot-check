@@ -1,5 +1,7 @@
 {
   "id": "m02-slot-limit",
+  "aLabel": "Before: six time slots",
+  "bLabel": "After: three time slots",
   "scenario": "M-02 Schedule a repair",
   "pairType": "before-after",
   "change": "Prompt rule added: offer at most three time slots.",

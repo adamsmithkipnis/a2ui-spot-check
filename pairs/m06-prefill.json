@@ -1,5 +1,7 @@
 {
   "id": "m06-prefill",
+  "aLabel": "Known details pre-filled",
+  "bLabel": "Every field asked",
   "scenario": "M-06 Reschedule a visit",
   "pairType": "attribute",
   "attribute": "pre-fill",

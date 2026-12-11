@@ -35,7 +35,7 @@ const entry = check('entry', 'OK to enter if I am not home', '/entry');
 const pairs = [
   // ---------- Attribute pairs: pre-fill ----------
   {
-    id: 'm01-prefill', scenario: 'M-01 Report a leak', pairType: 'attribute', attribute: 'pre-fill',
+    id: 'm01-prefill', aLabel: 'Known details pre-filled', bLabel: 'Every field asked', scenario: 'M-01 Report a leak', pairType: 'attribute', attribute: 'pre-fill',
     userMessage: 'My kitchen sink is leaking under the cabinet.',
     a: screen('m01-prefill-a', card(['title', 'known', 'severity', 'entry', 'send'], [
       text('title', '## Report a leak'), text('known', {'@path': '/summary'}, 'caption'),
@@ -47,7 +47,7 @@ const pairs = [
     ]), {unit: '', where: '', severity: [], entry: false}),
   },
   {
-    id: 'm02-prefill', scenario: 'M-02 Schedule a repair', pairType: 'attribute', attribute: 'pre-fill',
+    id: 'm02-prefill', aLabel: 'Known details pre-filled', bLabel: 'Every field asked', scenario: 'M-02 Schedule a repair', pairType: 'attribute', attribute: 'pre-fill',
     userMessage: 'Can someone come fix the dishwasher this week?',
     a: screen('m02-prefill-a', card(['title', 'known', 'slot', 'entry', 'confirm'], [
       text('title', '## Dishwasher repair'), text('known', {'@path': '/summary'}, 'caption'),
@@ -59,7 +59,7 @@ const pairs = [
     ]), {unit: '', appliance: '', slot: [], entry: false}),
   },
   {
-    id: 'm06-prefill', scenario: 'M-06 Reschedule a visit', pairType: 'attribute', attribute: 'pre-fill',
+    id: 'm06-prefill', aLabel: 'Known details pre-filled', bLabel: 'Every field asked', scenario: 'M-06 Reschedule a visit', pairType: 'attribute', attribute: 'pre-fill',
     userMessage: "I need to move Thursday's appointment.",
     a: screen('m06-prefill-a', card(['title', 'known', 'slot', 'actions'], [
       text('title', '## Move your visit'), text('known', {'@path': '/summary'}, 'caption'),
@@ -76,7 +76,7 @@ const pairs = [
   },
   // ---------- Before-and-after pairs: a = before, b = after ----------
   {
-    id: 'm02-slot-limit', scenario: 'M-02 Schedule a repair', pairType: 'before-after',
+    id: 'm02-slot-limit', aLabel: 'Before: six time slots', bLabel: 'After: three time slots', scenario: 'M-02 Schedule a repair', pairType: 'before-after',
     change: 'Prompt rule added: offer at most three time slots.',
     userMessage: 'Can someone come fix the dishwasher this week?',
     a: screen('m02-slot-limit-a', card(['title', 'known', 'slot', 'entry', 'confirm'], [
@@ -89,7 +89,7 @@ const pairs = [
     ]), {summary: 'Unit 2B · Request filed 2 days ago', slot: [], entry: false}),
   },
   {
-    id: 'm07-cancel-summary', scenario: 'M-07 Cancel a request', pairType: 'before-after',
+    id: 'm07-cancel-summary', aLabel: 'Before: bare confirmation', bLabel: 'After: summary and a way to keep it', scenario: 'M-07 Cancel a request', pairType: 'before-after',
     change: 'Prompt rule added: before cancelling, show what is being cancelled and offer a way to keep it.',
     userMessage: 'Cancel my request for the garage door.',
     a: screen('m07-cancel-summary-a', card(['title', 'cancel'], [
@@ -102,7 +102,7 @@ const pairs = [
     ]), {what: 'Garage door will not close', detail: 'Filed Dec 3 · No visit scheduled yet'}),
   },
   {
-    id: 'm08-clarify-first', scenario: 'M-08 Vague problem', pairType: 'before-after',
+    id: 'm08-clarify-first', aLabel: 'Before: full report form', bLabel: 'After: one clarifying question', scenario: 'M-08 Vague problem', pairType: 'before-after',
     change: 'Prompt rule added: when the issue is unclear, ask one clarifying question before showing a form.',
     userMessage: "Something's wrong with the bathroom.",
     a: screen('m08-clarify-first-a', card(['title', 'describe', 'severity', 'entry', 'send'], [

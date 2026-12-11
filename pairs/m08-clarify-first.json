@@ -1,5 +1,7 @@
 {
   "id": "m08-clarify-first",
+  "aLabel": "Before: full report form",
+  "bLabel": "After: one clarifying question",
   "scenario": "M-08 Vague problem",
   "pairType": "before-after",
   "change": "Prompt rule added: when the issue is unclear, ask one clarifying question before showing a form.",

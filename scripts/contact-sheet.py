@@ -14,7 +14,7 @@ for p, a, b in rows:
     kind = p.get("attribute") or "before / after"
     draw.text((gap, y), f"{p['id']}  ·  {kind}  ·  \"{p['userMessage']}\"", fill=(60, 60, 60), font=font)
     y += label_h
-    sheet.paste(a, (gap, y)); sheet.paste(b, (a.width + gap * 2, y))
+    sheet.paste(a, (gap, y), a.convert('RGBA')); sheet.paste(b, (a.width + gap * 2, y), b.convert('RGBA'))
     y += max(a.height, b.height) + gap
 sheet.save("shots/overview.png")
 print(sheet.size)

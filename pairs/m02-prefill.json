@@ -1,5 +1,7 @@
 {
   "id": "m02-prefill",
+  "aLabel": "Known details pre-filled",
+  "bLabel": "Every field asked",
   "scenario": "M-02 Schedule a repair",
   "pairType": "attribute",
   "attribute": "pre-fill",

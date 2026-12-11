@@ -18,7 +18,7 @@ for (const id of ids) for (const v of ['a', 'b']) {
   const page = await browser.newPage({viewport: {width: 422, height: 900}, deviceScaleFactor: 2});
   const logs = []; page.on('console', m => { if (['error', 'warning'].includes(m.type())) logs.push(m.text().slice(0, 200)); }); page.on('pageerror', e => logs.push(String(e).slice(0, 200)));
   await page.goto(`http://localhost:${port}/?pair=${id}&v=${v}${theme}`); await page.waitForFunction('window.__ready===true'); await page.waitForTimeout(500);
-  await page.locator('#screen').screenshot({path: `shots/${id}-${v}.png`});
+  await page.locator('#screen').screenshot({path: `shots/${id}-${v}.png`, omitBackground: true});
   if (logs.length) problems++;
   console.log(`${logs.length ? 'WARN' : 'ok  '} ${id}-${v}${logs.length ? '  ' + logs.join(' | ') : ''}`); await page.close();
 }

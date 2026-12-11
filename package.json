@@ -9,7 +9,10 @@
     "check": "node scripts/check-pairs.mjs",
     "build": "rm -rf dist && mkdir -p dist/pairs && cp public/index.html dist/ && cp pairs/*.json dist/pairs/ && esbuild src/main.jsx --bundle --format=esm --outfile=dist/main.js --jsx=automatic --define:process.env.NODE_ENV='\"production\"'",
     "capture": "node scripts/capture.mjs",
-    "all": "npm run pairs && npm run check && npm run build && npm run capture"
+    "all": "npm run pairs && npm run check && npm run build && npm run capture && npm run site",
+    "site": "node scripts/build-site.mjs",
+    "dev": "npm run site && node scripts/dev-server.mjs",
+    "test": "npm run site && node scripts/e2e.mjs"
   },
   "dependencies": {
     "@a2ui/markdown-it": "0.2.5",

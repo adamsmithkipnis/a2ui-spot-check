@@ -1,5 +1,7 @@
 {
   "id": "m07-cancel-summary",
+  "aLabel": "Before: bare confirmation",
+  "bLabel": "After: summary and a way to keep it",
   "scenario": "M-07 Cancel a request",
   "pairType": "before-after",
   "change": "Prompt rule added: before cancelling, show what is being cancelled and offer a way to keep it.",

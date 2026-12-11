@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "installCommand": "echo 'no dependencies needed to build the review site'",
+  "buildCommand": "node scripts/build-site.mjs",
+  "outputDirectory": "site"
+}

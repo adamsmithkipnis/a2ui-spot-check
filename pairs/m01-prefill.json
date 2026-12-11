@@ -1,5 +1,7 @@
 {
   "id": "m01-prefill",
+  "aLabel": "Known details pre-filled",
+  "bLabel": "Every field asked",
   "scenario": "M-01 Report a leak",
   "pairType": "attribute",
   "attribute": "pre-fill",
