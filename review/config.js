@@ -1,6 +1,6 @@
 // Where picks are saved. The key is a publishable key: it can only add picks and read the tally.
-// Left empty, the page uses the same origin, which is what the local dev server expects.
+// The local dev server ignores these and answers the same calls itself.
 window.SPOT_CHECK = {
-  apiUrl: '',
-  apiKey: '',
+  apiUrl: 'https://uczonmilglrefphgghnw.supabase.co',
+  apiKey: 'sb_publishable_jj8gN-zwt0FrgrhNvY3fgw_Ds-PwTpC',
 };
