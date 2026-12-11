@@ -49,6 +49,9 @@ export function startServer(port = 0) {
       return body().then(s => { let code = 400; try { code = addPick(JSON.parse(s)); } catch { /* 400 */ } res.writeHead(code); res.end(); });
     if (req.method === 'POST' && url.pathname === '/rest/v1/rpc/tally')
       return body().then(() => { res.writeHead(200, {'content-type': 'application/json'}); res.end(JSON.stringify(tally())); });
+    if (url.pathname === '/config.js') {   // locally, the pages talk to this server, not the hosted database
+      res.writeHead(200, {'content-type': 'text/javascript'}); return res.end("window.SPOT_CHECK = {apiUrl: '', apiKey: ''};");
+    }
     const file = path.join(root, decodeURIComponent(url.pathname.replace(/\/$/, '/index.html')));
     if (!file.startsWith(root) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end('not found'); }
     res.writeHead(200, {'content-type': TYPES[path.extname(file)] ?? 'application/octet-stream'});
