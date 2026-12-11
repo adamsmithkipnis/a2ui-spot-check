@@ -5,8 +5,8 @@ quick, blind comparison of two [A2UI](https://a2ui.org/) screens for the same us
 can vary one designed attribute (pre-filled versus asked), or show the same scenario before and
 after a change to the prompt or catalog.
 
-**Status:** early. The rendering pipeline and the first six pairs exist. The hosted review screen,
-where people pick between the two screens, is not built yet.
+**Status:** the review screen, tally page and database schema are built and tested locally. The
+site is not hosted yet, so there is no public review link.
 
 ## What is here
 
@@ -18,16 +18,50 @@ where people pick between the two screens, is not built yet.
 | `scripts/capture.mjs` | Renders every screen with the real A2UI React renderer and saves an image to `shots/`. |
 | `scripts/contact-sheet.py` | Joins the images into `shots/overview.png`. |
 | `src/main.jsx`, `public/index.html` | The minimal page that renders one screen of one pair. |
+| `review/` | The review page people use to pick between two screens, and the tally page. Plain HTML, CSS and JavaScript. |
+| `scripts/build-site.mjs` | Builds `site/` from `review/`, the pairs and the captured images, and writes `supabase/seed.sql`. |
+| `scripts/dev-server.mjs` | Serves `site/` locally and stands in for the database. |
+| `scripts/e2e.mjs` | End-to-end test of the review flow on desktop and phone sizes. |
+| `supabase/schema.sql`, `supabase/seed.sql` | Tables for picks, and the mapping from the page's opaque codes to pairs and screens. |
 | `docs/spike-notes.md` | Findings from the rendering spike, including the working version combination. |
 
 ## Run it
 
     npm install
     npx playwright install chromium   # once, for capture
-    npm run all                       # pairs -> check -> build -> capture
+    npm run all                       # pairs -> check -> build -> capture -> site
     python3 scripts/contact-sheet.py  # optional overview image (needs Pillow)
 
 To look at one screen in a browser, serve `dist/` and open `/?pair=m02-prefill&v=a&theme=1`.
+
+## Review a set of pairs
+
+    npm run dev     # builds site/, then serves it with an in-memory stand-in for the database
+    npm test        # runs whole review sessions in a headless browser and checks the tally
+
+Open the review page with a tag that says who is picking: `/?tag=author`, `/?tag=designer` or
+`/?tag=renter`. Anything else is counted as a guest. The tally is at `/tally.html`.
+
+How the review page keeps picks comparable:
+
+- Everyone sees the same frozen images, in a random order, with the two screens in random positions.
+- The page never names the variants. Pairs and screens have opaque codes, images are named by a
+  hash of their contents, and only the database can map a code back to "a" or "b". This repository
+  is public, so that protects against a glance, not against someone who reads the source.
+- Every pick carries the tag from the link. The author knows which screen is which, so author picks
+  are reported on their own row.
+- Reviewers can add picks and nothing else. They cannot read, change or delete rows; the tally is
+  available only as counts.
+
+## Host it
+
+1. Create a Supabase project. Run `supabase/schema.sql`, then `supabase/seed.sql`, in its SQL editor.
+2. Put the project's URL and publishable key in `review/config.js`.
+3. Deploy the repository to Vercel. `vercel.json` builds `site/` with no dependencies to install.
+4. Check the live site: `BASE_URL=https://your-site npm test` runs one session tagged `test`,
+   which the tally leaves out.
+
+After changing pairs, run `npm run all`, rerun `supabase/seed.sql`, and redeploy.
 
 ## The first six pairs
 
